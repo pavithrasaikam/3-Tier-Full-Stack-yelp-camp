@@ -1,7 +1,17 @@
 version: '3'
-
+      
 services:
-  nodejs:
+  app:
     build: .
+    container_name: app-cont
     ports:
       - "3000:3000"
+    environment:
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME}
+      CLOUDINARY_KEY: ${CLOUDINARY_KEY}
+      CLOUDINARY_SECRET: ${CLOUDINARY_SECRET}
+      MAPBOX_TOKEN: ${MAPBOX_TOKEN}
+      DB_URL: ${DB_URL}
+      SECRET: ${SECRET}
+    restart: unless-stopped
+
